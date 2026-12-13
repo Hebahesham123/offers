@@ -9,6 +9,11 @@
      Nothing to configure here — switch it on in the Vercel dashboard under
      the project's Analytics tab. Off, or hosted elsewhere, it just 404s. -->
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/js/config.js"></script>
+<script>
+  /* On /p/<slug> the content comes from Supabase: hide the template until it is filled. */
+  if (/^\/p\/[^/]+/.test(location.pathname)) document.documentElement.classList.add('cms-loading');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -24,6 +29,9 @@
   --f-latin:"Cormorant Garamond",Georgia,serif;
   --pad:80px;
 }
+html.cms-loading body>*{visibility:hidden}
+.cms-missing{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;font-family:var(--f-display)}
+.cms-missing h1{margin:0;font-size:34px}.cms-missing p{margin:0;color:var(--ink-3);font-family:var(--f-body)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:hidden}
 body{overflow-x:hidden;max-width:100%}
@@ -296,7 +304,7 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 <!-- Header -->
 <header class="header wrap">
   <a class="brand" href="#top" aria-label="نجيب سليم — الرئيسية">
-    <img class="brand-logo" src="images/logo-naguib-selim.png" width="284" height="76"
+    <img class="brand-logo" src="/images/logo-naguib-selim.png" width="284" height="76"
          alt="نجيب سليم — Naguib Selim · Fabrics &amp; More">
   </a>
   <nav class="nav" aria-label="التنقل">
@@ -317,9 +325,9 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
   <div class="deco-disc" aria-hidden="true"></div>
 
   <div class="hero-copy">
-    <div class="kicker up1"><span class="dot"></span>افتتاح جديد · تريڤيوم مول زايد</div>
-    <h1 class="up2"><span class="l">نَجيب سَليم الآن في</span><br><span class="l shine">تريڤيوم مول زايد</span></h1>
-    <p class="up3">اكتشف أحدث مجموعتنا من الأقمشة واستمتع بخصم ١٥٪ لعملاء الشيخ زايد.</p>
+    <div class="kicker up1"><span class="dot"></span><span data-f="kicker">افتتاح جديد · تريڤيوم مول زايد</span></div>
+    <h1 class="up2"><span class="l" data-f="headline_1">نَجيب سَليم الآن في</span><br><span class="l shine" data-f="headline_2">تريڤيوم مول زايد</span></h1>
+    <p class="up3" data-f="description">اكتشف أحدث مجموعتنا من الأقمشة واستمتع بخصم ١٥٪ لعملاء الشيخ زايد.</p>
     <div class="actions up4">
       <a class="btn btn-dark" href="#offers">اكتشف العرض
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
@@ -330,9 +338,9 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 
   <div class="fan-wrap" aria-hidden="true">
     <div class="fan">
-      <div class="p p1"><img src="images/offer-zayed.jpg" alt=""></div>
+      <div class="p p1"><img data-img src="/images/offer-zayed.jpg" alt=""></div>
     </div>
-    <div class="badge"><small>خصم</small><b dir="ltr">15%</b></div>
+    <div class="badge"><small data-f="badge_label">خصم</small><b dir="ltr" data-f="badge_value">15%</b></div>
   </div>
 </section>
 
@@ -341,21 +349,21 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
   <div class="sec-head">
     <div>
       <div class="en" dir="ltr">— THE OFFER —</div>
-      <h2>عرض الافتتاح… لفترة محدودة</h2>
+      <h2 data-f="section_title">عرض الافتتاح… لفترة محدودة</h2>
     </div>
-    <p>اكتشف أحدث مجموعتنا من الأقمشة في فرعنا الجديد بتريڤيوم مول زايد. تطبق الشروط والأحكام.</p>
+    <p data-f="section_text">اكتشف أحدث مجموعتنا من الأقمشة في فرعنا الجديد بتريڤيوم مول زايد. تطبق الشروط والأحكام.</p>
   </div>
 
   <div class="grid">
     <article class="card">
-      <a class="img" href="#" data-wa="zayed" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/offer-zayed.jpg" alt="خصم ١٥٪ لعملاء الشيخ زايد" loading="lazy"></a>
+      <a class="img" href="#" data-wa="offer" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img data-img data-f-alt="card_title" src="/images/offer-zayed.jpg" alt="خصم ١٥٪ لعملاء الشيخ زايد" loading="lazy"></a>
       <div class="body">
         <div>
-          <div class="top"><span class="n" dir="ltr">ZAYED</span><span class="tag">افتتاح جديد</span></div>
-          <h3>خصم ١٥٪ لعملاء الشيخ زايد</h3>
-          <p>نَجيب سَليم الآن في تريڤيوم مول زايد — اكتشف أحدث مجموعتنا من الأقمشة واستمتع بخصم ١٥٪.</p>
+          <div class="top"><span class="n" dir="ltr" data-f="card_code">ZAYED</span><span class="tag" data-f="card_tag">افتتاح جديد</span></div>
+          <h3 data-f="card_title">خصم ١٥٪ لعملاء الشيخ زايد</h3>
+          <p data-f="card_text">نَجيب سَليم الآن في تريڤيوم مول زايد — اكتشف أحدث مجموعتنا من الأقمشة واستمتع بخصم ١٥٪.</p>
         </div>
-        <a class="cta" href="#" data-wa="zayed" rel="noopener" target="_blank">اعرف التفاصيل</a>
+        <a class="cta" href="#" data-wa="offer" rel="noopener" target="_blank" data-f="card_cta">اعرف التفاصيل</a>
       </div>
     </article>
   </div>
@@ -386,24 +394,24 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 
   <div class="panel" id="panel-now" role="region" aria-labelledby="tab-now" hidden>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/cash.svg" alt="Cash" loading="lazy" width="240" height="80"></span>
+    <span class="logo"><img src="/images/logos/cash.svg" alt="Cash" loading="lazy" width="240" height="80"></span>
     <figcaption><b>كاش</b><small>في الفرع أو عند الاستلام</small></figcaption>
   </figure>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/visa.svg" alt="Visa" loading="lazy" width="240" height="80"></span>
+    <span class="logo"><img src="/images/logos/visa.svg" alt="Visa" loading="lazy" width="240" height="80"></span>
     <figcaption><b>فيزا</b><small>ديبت أو كريدت</small></figcaption>
   </figure>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/mastercard.svg" alt="Mastercard" loading="lazy" width="240" height="80"></span>
+    <span class="logo"><img src="/images/logos/mastercard.svg" alt="Mastercard" loading="lazy" width="240" height="80"></span>
     <figcaption><b>ماستركارد</b><small>ديبت أو كريدت</small></figcaption>
   </figure>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/instapay.png" alt="InstaPay" loading="lazy" width="240" height="80"></span>
+    <span class="logo"><img src="/images/logos/instapay.png" alt="InstaPay" loading="lazy" width="240" height="80"></span>
     <figcaption><b>إنستاباي</b><small>تحويل فوري من تطبيق بنكك</small></figcaption>
   </figure>
   <figure class="pm">
     <button class="logo" type="button" id="wallet-toggle" aria-expanded="false" aria-controls="wallets">
-      <img src="images/logos/wallet.svg" alt="المحافظ الإلكترونية" loading="lazy" width="240" height="80">
+      <img src="/images/logos/wallet.svg" alt="المحافظ الإلكترونية" loading="lazy" width="240" height="80">
       <span class="chev" aria-hidden="true">▼</span>
     </button>
     <figcaption><b>محفظة إلكترونية</b><small>اضغط لعرض كل المحافظ</small></figcaption>
@@ -412,15 +420,15 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
   <div class="wallets" id="wallets" role="region" aria-labelledby="wallet-toggle" hidden>
     <p class="wl-head">اختار محفظتك واتحوّل على رقمنا</p>
     <figure class="pm">
-      <span class="logo"><img src="images/logos/vodafone-cash.svg" alt="Vodafone Cash" loading="lazy" width="240" height="80"></span>
+      <span class="logo"><img src="/images/logos/vodafone-cash.svg" alt="Vodafone Cash" loading="lazy" width="240" height="80"></span>
       <figcaption><b>فودافون كاش</b><small>تحويل من محفظتك</small></figcaption>
     </figure>
     <figure class="pm">
-      <span class="logo"><img src="images/logos/etisalat-cash.png" alt="etisalat by e&amp;" loading="lazy" width="240" height="80"></span>
+      <span class="logo"><img src="/images/logos/etisalat-cash.png" alt="etisalat by e&amp;" loading="lazy" width="240" height="80"></span>
       <figcaption><b>اتصالات كاش</b><small>تحويل من محفظتك</small></figcaption>
     </figure>
     <figure class="pm">
-      <span class="logo"><img src="images/logos/orange-cash.svg" alt="Orange Cash" loading="lazy" width="240" height="80"></span>
+      <span class="logo"><img src="/images/logos/orange-cash.svg" alt="Orange Cash" loading="lazy" width="240" height="80"></span>
       <figcaption><b>أورنج كاش</b><small>تحويل من محفظتك</small></figcaption>
     </figure>
   </div>
@@ -429,15 +437,15 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 
   <div class="panel inst" id="panel-inst" role="region" aria-labelledby="tab-inst" hidden>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/souhoola.svg" alt="سهولة" loading="lazy" width="240" height="80"></span>
+    <span class="logo"><img src="/images/logos/souhoola.svg" alt="سهولة" loading="lazy" width="240" height="80"></span>
     <figcaption><b>سهولة</b><small>تقسيط حتى ٦٠ شهر</small></figcaption>
   </figure>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/sympl.png" alt="sympl" loading="lazy" width="240" height="80"></span>
+    <span class="logo"><img src="/images/logos/sympl.png" alt="sympl" loading="lazy" width="240" height="80"></span>
     <figcaption><b>سيمبل</b><small>قسّمها على ٤ دفعات</small></figcaption>
   </figure>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/valu.svg" alt="valU" loading="lazy" width="240" height="80"></span>
+    <span class="logo"><img src="/images/logos/valu.svg" alt="valU" loading="lazy" width="240" height="80"></span>
     <figcaption><b>فاليو</b><small>تقسيط حتى ٦٠ شهر</small></figcaption>
   </figure>
 </div>
@@ -446,11 +454,11 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
   <div class="panel banks-panel" id="panel-banks" role="region" aria-labelledby="tab-banks" hidden>
   <p class="bank-note">التقسيط متاح ببطاقات الائتمان من</p>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/nbe.svg" alt="البنك الأهلي المصري" loading="lazy" width="240" height="92"></span>
+    <span class="logo"><img src="/images/logos/nbe.svg" alt="البنك الأهلي المصري" loading="lazy" width="240" height="92"></span>
     <figcaption><b>البنك الأهلي المصري</b><small>ببطاقة الائتمان</small></figcaption>
   </figure>
   <figure class="pm">
-    <span class="logo"><img src="images/logos/cib.svg" alt="البنك التجاري الدولي CIB" loading="lazy" width="240" height="92"></span>
+    <span class="logo"><img src="/images/logos/cib.svg" alt="البنك التجاري الدولي CIB" loading="lazy" width="240" height="92"></span>
     <figcaption><b>التجاري الدولي CIB</b><small>ببطاقة الائتمان</small></figcaption>
   </figure>
 </div>
@@ -463,8 +471,8 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 <section class="final wrap">
   <div class="deco" aria-hidden="true"></div>
   <div style="position:relative">
-    <h2>زورنا في تريڤيوم مول زايد</h2>
-    <p>كلّمنا دلوقتي أو عدّي على الفرع — فريقنا يساعدك تختار قماشك.</p>
+    <h2 data-f="final_title">زورنا في تريڤيوم مول زايد</h2>
+    <p data-f="final_text">كلّمنا دلوقتي أو عدّي على الفرع — فريقنا يساعدك تختار قماشك.</p>
     <div class="actions">
       <a class="btn btn-white ring" href="tel:19976">اتصل بنا <span class="num" dir="ltr">19976</span></a>
       <a class="btn btn-ghost" href="https://www.naguibselim.com" target="_blank" rel="noopener">تسوّق أونلاين</a>
@@ -477,7 +485,7 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 <footer class="footer wrap" id="contact">
   <div class="row1">
     <div class="brand">
-      <img class="brand-logo" src="images/logo-naguib-selim-white.png" width="284" height="76"
+      <img class="brand-logo" src="/images/logo-naguib-selim-white.png" width="284" height="76"
            alt="نجيب سليم — Naguib Selim · Fabrics &amp; More" loading="lazy">
     </div>
     <div class="links">
@@ -493,7 +501,7 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
     </div>
   </div>
   <div class="row2">
-    <span>تطبق الشروط والأحكام · الخصم لعملاء فرع تريڤيوم مول زايد</span>
+    <span data-f="footer_note">تطبق الشروط والأحكام · الخصم لعملاء فرع تريڤيوم مول زايد</span>
     <span dir="ltr">© 2026 Naguib Selim</span>
   </div>
 </footer>
@@ -512,7 +520,7 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 
   /* Pre-filled WhatsApp message per offer card */
   var WA_MESSAGES = {
-    zayed:   'السلام عليكم 👋 مهتم بعرض «خصم ١٥٪ لعملاء الشيخ زايد» في فرع تريڤيوم مول زايد. ممكن التفاصيل؟',
+    offer:   'السلام عليكم 👋 مهتم بعرض «خصم ١٥٪ لعملاء الشيخ زايد» في فرع تريڤيوم مول زايد. ممكن التفاصيل؟',
     general: 'السلام عليكم 👋 مهتم بعرض افتتاح فرع تريڤيوم مول زايد من نجيب سليم. ممكن التفاصيل؟'
   };
 
@@ -598,14 +606,21 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
   }, true);
 
   /* ===== Marquee (duplicated for a seamless loop) ===== */
-  var mq = document.getElementById('marquee');
-  var html = '';
-  for (var r = 0; r < 2; r++) {
-    MARQUEE.forEach(function (t) {
-      html += '<span dir="rtl">' + t + '</span><span class="star" aria-hidden="true">✦</span>';
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  mq.innerHTML = html;
+  function renderMarquee() {
+    var html = '';
+    for (var r = 0; r < 2; r++) {
+      MARQUEE.forEach(function (t) {
+        html += '<span dir="rtl">' + esc(t) + '</span><span class="star" aria-hidden="true">✦</span>';
+      });
+    }
+    document.getElementById('marquee').innerHTML = html;
+  }
+  renderMarquee();
 
   /* ===== Hero rail =====
      On a phone the offer card itself sits in the hero, so the grid is moved
@@ -632,10 +647,13 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
                           : phone.addListener(layout));
 
   /* ===== WhatsApp offer buttons ===== */
-  document.querySelectorAll('[data-wa]').forEach(function (a) {
-    var msg = WA_MESSAGES[a.getAttribute('data-wa')] || '';
-    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-  });
+  function applyWA() {
+    document.querySelectorAll('[data-wa]').forEach(function (a) {
+      var msg = WA_MESSAGES[a.getAttribute('data-wa')] || '';
+      a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+    });
+  }
+  applyWA();
 
   /* ===== Shop-online links ===== */
   document.querySelectorAll('[data-shop]').forEach(function (a) { a.href = SHOP_URL; });
@@ -666,6 +684,93 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
       document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
     });
     closeWallets();
+  }
+
+  /* ===== Landing pages from Supabase =====
+     /            → the page whose slug is HOME_SLUG in js/config.js
+     /p/<slug>    → that landing page
+     ?src=qr      → the visit came from the printed QR code
+     Every open is logged once through the log_visit() function. */
+  var CFG = window.LANDING_CONFIG || {};
+  var m = location.pathname.match(/^\/p\/([a-z0-9-]+)\/?$/i);
+  var slug = m ? m[1].toLowerCase() : CFG.HOME_SLUG;
+  var params = new URLSearchParams(location.search);
+  var source = params.get('src') === 'qr' ? 'qr' : 'direct';
+  if (params.has('src')) {
+    /* drop ?src=qr so a link shared from this tab is not counted as a scan */
+    params.delete('src');
+    var qs = params.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  function reveal() { document.documentElement.classList.remove('cms-loading'); }
+
+  function sb(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ apikey: CFG.SUPABASE_KEY, 'Content-Type': 'application/json' }, opts.headers || {});
+    return fetch(CFG.SUPABASE_URL + path, opts);
+  }
+
+  function visitorId() {
+    try {
+      var id = localStorage.getItem('lp_vid');
+      if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+        localStorage.setItem('lp_vid', id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+
+  function setText(key, val) {
+    document.querySelectorAll('[data-f="' + key + '"]').forEach(function (el) {
+      if (val == null || val === '') { el.style.display = 'none'; }
+      else { el.textContent = val; el.style.display = ''; }
+    });
+  }
+
+  function applyContent(c) {
+    if (c.meta_title) document.title = c.meta_title;
+    if (c.description) {
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', c.description);
+    }
+    ['kicker','headline_1','headline_2','description','section_title','section_text',
+     'card_code','card_tag','card_title','card_text','card_cta','final_title','final_text','footer_note',
+     'badge_label','badge_value'].forEach(function (k) { if (k in c) setText(k, c[k]); });
+    var badge = document.querySelector('.badge');
+    if (badge) badge.style.display = c.badge_value ? '' : 'none';
+    if (c.image) document.querySelectorAll('[data-img]').forEach(function (img) { img.src = c.image; });
+    document.querySelectorAll('[data-f-alt]').forEach(function (img) { img.alt = c[img.getAttribute('data-f-alt')] || ''; });
+    if (Array.isArray(c.marquee) && c.marquee.length) { MARQUEE = c.marquee; renderMarquee(); }
+    if (c.wa_message) { WA_MESSAGES.offer = c.wa_message; }
+    applyWA();
+  }
+
+  function showMissing() {
+    document.querySelector('main').innerHTML =
+      '<section class="cms-missing wrap"><h1>العرض ده مش متاح دلوقتي</h1>' +
+      '<p>ممكن يكون العرض انتهى. كلّمنا على 19976 أو زور <a href="' + SHOP_URL + '">موقعنا</a>.</p></section>';
+  }
+
+  if (CFG.SUPABASE_URL && CFG.SUPABASE_KEY && slug) {
+    var giveUp = setTimeout(reveal, 4000);
+    sb('/rest/v1/landing_pages?select=content&is_active=eq.true&slug=eq.' + encodeURIComponent(slug))
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (rows && rows[0]) applyContent(rows[0].content || {});
+        else if (m) showMissing();
+      })
+      .catch(function () {})
+      .then(function () { clearTimeout(giveUp); reveal(); });
+
+    sb('/rest/v1/rpc/log_visit', {
+      method: 'POST', keepalive: true,
+      body: JSON.stringify({ p_slug: slug, p_source: source, p_visitor: visitorId(),
+                             p_referrer: document.referrer || null, p_ua: navigator.userAgent })
+    }).catch(function () {});
+  } else {
+    reveal();
   }
 
   picks.forEach(function (b, idx) {
