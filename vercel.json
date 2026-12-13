@@ -1,6 +1,7 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/p/:slug", "destination": "/index.html" }
+    { "source": "/p/:slug", "destination": "/index.html" },
+    { "source": "/p/:slug/", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/admin.html" }
   ]
 }
