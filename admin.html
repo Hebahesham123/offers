@@ -179,6 +179,8 @@ html[dir=rtl] .slugrow span{border-radius:12px 0 0 12px;border-left:1px solid va
         <label class="switch full"><input type="checkbox" id="f-active" checked> الصفحة شغّالة (لو اتقفلت، اللي يعمل سكان هيشوف إن العرض مش متاح)</label>
         <div class="field"><label for="f-meta_title">عنوان التاب في المتصفح</label><input id="f-meta_title"></div>
         <div class="field"><label for="f-kicker">السطر الصغير فوق العنوان</label><input id="f-kicker"></div>
+        <div class="field"><label for="f-theme">ألوان الصفحة</label>
+          <select id="f-theme"><option value="">بني وبرتقالي (الأساسي)</option><option value="emerald">أخضر زمردي</option></select></div>
       </fieldset>
 
       <fieldset>
@@ -271,7 +273,7 @@ html[dir=rtl] .slugrow span{border-radius:12px 0 0 12px;border-left:1px solid va
   var CFG = window.LANDING_CONFIG;
   var db = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
   var SITE = (CFG.SITE_URL || location.origin).replace(/\/$/, '');
-  var FIELDS = ['meta_title','kicker','headline_1','headline_2','description','image','badge_label','badge_value',
+  var FIELDS = ['theme','meta_title','kicker','headline_1','headline_2','description','image','badge_label','badge_value',
                 'section_title','section_text','card_code','card_tag','card_title','card_text','card_cta',
                 'wa_message','final_title','final_text','footer_note'];
   var pages = [], stats = {}, editing = null, current = null;

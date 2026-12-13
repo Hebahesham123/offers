@@ -191,6 +191,26 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
 .footer .links .num{font-family:var(--f-latin);font-size:22px;font-weight:700}
 .footer .row2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--brown-2);font-size:13px;color:var(--muted-2)}
 
+/* ---------- themes (picked per landing page in /admin) ---------- */
+html[data-theme="emerald"]{
+  --cream:#F4F1E8; --sand:#E3E7DA; --line:#D9DED0;
+  --ink:#13231C; --ink-2:#3C4F45; --ink-3:#56685E;
+  --brown:#0F2A20; --brown-2:#173A2C; --brown-3:#1F4838; --deep:#08180F;
+  --rust:#1D5A42; --rust-dk:#123F2E; --rust-lt:#9CCBB0; --rust-tint:#E1EEE6;
+  --gold:#CDB98A; --muted:#C8D3C8; --muted-2:#93A69A;
+}
+html[data-theme="emerald"] .topbar{color:#EEF0E4}
+html[data-theme="emerald"] .hero .deco-ring{border-color:#C5CFC0}
+html[data-theme="emerald"] .btn-dark:hover{background:#21382D}
+html[data-theme="emerald"] .final p,
+html[data-theme="emerald"] .pick-b[aria-expanded="true"] .lb small{color:#DDEFE4}
+html[data-theme="emerald"] .fine{color:#7E9186}
+html[data-theme="emerald"] .pay .shine{background-image:linear-gradient(100deg,var(--rust-lt) 20%,#F1E6C8 45%,var(--rust-lt) 70%)}
+html[data-theme="emerald"] .badge{box-shadow:0 20px 40px -18px rgba(18,63,46,.8)}
+html[data-theme="emerald"] .pick-b .ico{background:rgba(156,203,176,.16)}
+html[data-theme="emerald"] .ring{animation-name:ringEm}
+@keyframes ringEm{0%{box-shadow:0 0 0 0 rgba(29,90,66,.5)}70%{box-shadow:0 0 0 16px rgba(29,90,66,0)}100%{box-shadow:0 0 0 0 rgba(29,90,66,0)}}
+
 /* ---------- responsive ---------- */
 @media (max-width:1200px){
   :root{--pad:40px}
@@ -730,6 +750,8 @@ button.logo[aria-expanded="true"]{box-shadow:0 0 0 3px var(--rust)}
   }
 
   function applyContent(c) {
+    if (c.theme) document.documentElement.setAttribute('data-theme', c.theme);
+    else document.documentElement.removeAttribute('data-theme');
     if (c.meta_title) document.title = c.meta_title;
     if (c.description) {
       var md = document.querySelector('meta[name="description"]');
